@@ -19,13 +19,14 @@ As variáveis utilizadas são:
 
 As relações entre as variáveis ficam assim:
 
-Str ──┐
-      ├──> R ───> V ───> Li
-Flw ──┘                  ↑
-                         │
-B ───────────────────────┤
-                         │
-K ───────────────────────┘
+As ligações da rede são:
+
+* Str → R
+* Flw → R
+* R → V
+* V → Li
+* B → Li
+* K → Li
 
 b) Tabelas de probabilidade
 
