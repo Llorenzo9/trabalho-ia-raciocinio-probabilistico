@@ -1,183 +1,127 @@
 
-# Questão 1 — Raciocínio Probabilístico
+Trabalho – Raciocínio Probabilístico
 
-## Descrição do problema
+Questão 1 – Rede Bayesiana
 
-O problema consiste em construir uma Rede Bayesiana para representar o funcionamento de um farol de bicicleta alimentado por um dínamo. O objetivo é analisar como as condições da rua, o estado dos componentes e a geração de tensão influenciam o funcionamento da luz.
+a) Estrutura da rede
 
-## (a) Estrutura da Rede Bayesiana
+A rede bayesiana representa as relações entre as partes do sistema de iluminação da bicicleta.
 
 As variáveis utilizadas são:
 
-- Str: condição da rua.
-- Flw: volante do dínamo desgastado.
-- R: dínamo deslizante.
-- V: dínamo mostra tensão.
-- B: lâmpada em boas condições.
-- K: cabo em boas condições.
-- Li: luz ligada.
+* Str: condição da rua;
+* Flw: estado do volante do dínamo;
+* R: dínamo deslizando;
+* V: dínamo apresentando tensão;
+* B: lâmpada funcionando;
+* K: cabo funcionando;
+* Li: luz acesa.
 
-As relações causais são representadas pelas seguintes arestas:
+As relações entre as variáveis ficam assim:
 
-- Str → R
-- Flw → R
-- R → V
-- V → Li
-- B → Li
-- K → Li
+Str ──┐
+      ├──> R ───> V ───> Li
+Flw ──┘                  ↑
+                         │
+B ───────────────────────┤
+                         │
+K ───────────────────────┘
 
-A estrutura representa a influência das condições externas e dos componentes sobre o funcionamento do farol.
+b) Tabelas de probabilidade
 
-## (b) Tabelas de Probabilidades Condicionais (CPTs)
+Como o enunciado não fornece todas as probabilidades, foram escolhidos valores para completar as tabelas. Os valores representam situações possíveis para o funcionamento do dínamo.
 
-As variáveis Str, Flw, B e K são independentes entre si, conforme estabelecido no enunciado.
+Probabilidades iniciais:
 
-### 1. Condição da rua (Str)
+Variável	Probabilidade
+Str = dry	0,50
+Str = wet	0,30
+Str = snow_covered	0,20
+Flw = worn	0,20
+Flw = not worn	0,80
+B = true	0,95
+B = false	0,05
+K = true	0,98
+K = false	0,02
 
-| Estado | Probabilidade |
-|---|---:|
-| dry | 0.50 |
-| wet | 0.30 |
-| snow_covered | 0.20 |
+Probabilidade de o dínamo deslizar (R):
 
-### 2. Volante desgastado (Flw)
+Str	Flw	P(R = true)
+dry	not worn	0,02
+dry	worn	0,10
+wet	not worn	0,20
+wet	worn	0,45
+snow_covered	not worn	0,55
+snow_covered	worn	0,80
 
-| Estado | Probabilidade |
-|---|---:|
-| true | 0.20 |
-| false | 0.80 |
+Probabilidade de o dínamo apresentar tensão (V):
 
-### 3. Lâmpada em boas condições (B)
+R	P(V = true)
+true	0,10
+false	0,95
 
-| Estado | Probabilidade |
-|---|---:|
-| true | 0.95 |
-| false | 0.05 |
+Para a variável Li, foram utilizadas as probabilidades fornecidas pelo próprio enunciado:
 
-### 4. Cabo em boas condições (K)
+V	B	K	P(Li = true)
+true	true	true	0,99
+true	true	false	0,01
+true	false	true	0,01
+true	false	false	0,001
+false	true	true	0,30
+false	true	false	0,005
+false	false	true	0,005
+false	false	false	0
 
-| Estado | Probabilidade |
-|---|---:|
-| true | 0.95 |
-| false | 0.05 |
+Para obter a probabilidade de Li ser falsa, basta subtrair o valor de Li verdadeira de 1.
 
-### 5. Dínamo deslizante (R)
+c) Escolha das probabilidades
 
-| Str | Flw | P(R=true) |
-|---|---|---:|
-| dry | true | 0.40 |
-| dry | false | 0.05 |
-| wet | true | 0.70 |
-| wet | false | 0.20 |
-| snow_covered | true | 0.90 |
-| snow_covered | false | 0.60 |
+Os valores foram escolhidos considerando que ruas molhadas ou cobertas de neve podem aumentar a chance de o dínamo deslizar. Também foi considerado que um volante desgastado aumenta essa possibilidade.
 
-Para cada combinação, P(R=false) é o complemento de P(R=true).
+Por isso, a chance de deslizamento é maior quando a rua está coberta de neve e o volante está desgastado.
 
-### 6. Dínamo mostra tensão (V)
+d) Ausência de ligação direta entre Str e Li
 
-| R | P(V=true) |
-|---|---:|
-| true | 0.10 |
-| false | 0.95 |
+Na rede construída, não existe uma ligação direta entre Str (condição da rua) e Li (luz acesa).
 
-A variável V depende somente de R, conforme as independências indicadas no enunciado.
+Isso acontece porque a condição da rua influencia o deslizamento do dínamo, que interfere na geração de tensão. A tensão, junto com o estado da lâmpada e do cabo, influencia o funcionamento da luz.
 
-### 7. Luz ligada (Li)
+Portanto, existe uma influência indireta de Str sobre Li, passando pelas variáveis R e V.
 
-A tabela abaixo corresponde aos valores fornecidos pelo professor.
+e) Cálculo de P(V | Str = snow_covered)
 
-| V | B | K | P(Li=true) |
-|---|---|---|---:|
-| true | true | true | 0.99 |
-| true | true | false | 0.01 |
-| true | false | true | 0.01 |
-| true | false | false | 0.001 |
-| false | true | true | 0.30 |
-| false | true | false | 0.005 |
-| false | false | true | 0.005 |
-| false | false | false | 0 |
+Primeiro, calculamos a probabilidade de o dínamo deslizar quando a rua está coberta de neve:
 
-## (c) Valores plausíveis das probabilidades
+P(R = true | Str = snow_covered)
 
-Os valores atribuídos às variáveis foram escolhidos para completar as tabelas de probabilidades condicionais que não foram fornecidas.
+= (0,20 × 0,80) + (0,80 × 0,55)
 
-As probabilidades respeitam o intervalo entre zero e um, e os eventos complementares somam um.
+= 0,16 + 0,44
 
-Esses valores representam hipóteses utilizadas na construção do modelo, não medições reais do sistema.
+= 0,60
 
-## (d) Ausência de uma aresta direta entre Str e Li
+Logo:
 
-A condição da rua influencia o deslizamento do dínamo, que influencia a geração de tensão. A tensão, por sua vez, influencia o funcionamento da luz.
+P(R = false | Str = snow_covered) = 1 - 0,60 = 0,40
 
-O caminho causal é:
+Agora usamos as probabilidades da tabela de V:
 
-Str → R → V → Li
+P(V = true | Str = snow_covered)
 
-Além disso, a probabilidade da luz ligada depende diretamente de V, B e K.
+= P(V = true | R = true) × P(R = true | Str = snow_covered)
 
-Conforme as independências apresentadas no enunciado:
+* P(V = true | R = false) × P(R = false | Str = snow_covered)
 
-P(Li | V, R) = P(Li | V)
+Substituindo os valores:
 
-Isso indica que, conhecido o estado de V, conhecer R não acrescenta informação sobre Li.
+= (0,10 × 0,60) + (0,95 × 0,40)
 
-Portanto, não existe uma relação causal direta entre Str e Li. A influência ocorre indiretamente por meio de R e V.
+= 0,06 + 0,38
 
-## (e) Cálculo de P(V | Str = snow_covered)
+= 0,44
 
-Deseja-se calcular a probabilidade de o dínamo mostrar tensão quando a condição da rua é snow_covered.
+Assim, considerando as probabilidades escolhidas, a chance de o dínamo apresentar tensão quando a rua está coberta de neve é de 44%.
 
-Utilizando a regra da probabilidade total:
+Conclusão
 
-P(V | Str) = Σ P(V | R) × P(R | Str, Flw) × P(Flw)
-
-Primeiramente, temos:
-
-P(Flw=true) = 0.20
-
-P(Flw=false) = 0.80
-
-Para a condição snow_covered:
-
-P(R=true | snow,true) = 0.90
-
-P(R=true | snow,false) = 0.60
-
-Calculando a probabilidade de R ser verdadeiro:
-
-P(R=true | snow) = (0.90 × 0.20) + (0.60 × 0.80)
-
-P(R=true | snow) = 0.18 + 0.48
-
-P(R=true | snow) = 0.66
-
-Consequentemente:
-
-P(R=false | snow) = 1 - 0.66 = 0.34
-
-Agora utilizamos os valores da tabela de V:
-
-P(V=true | R=true) = 0.10
-
-P(V=true | R=false) = 0.95
-
-Aplicando a regra da probabilidade total:
-
-P(V=true | snow) = (0.10 × 0.66) + (0.95 × 0.34)
-
-P(V=true | snow) = 0.066 + 0.323
-
-P(V=true | snow) = 0.389
-
-### Resultado
-
-A probabilidade de o dínamo mostrar tensão quando a rua está coberta de neve é de:
-
-**38,9%**
-
-## Conclusão
-
-A construção da Rede Bayesiana permitiu representar as relações de dependência e independência entre os componentes do sistema de iluminação da bicicleta.
-
-Por meio das tabelas de probabilidades condicionais e da regra da probabilidade total, foi possível calcular a probabilidade de geração de tensão em uma condição específica da rua.
+A rede bayesiana permite representar como as condições da rua e o estado dos componentes da bicicleta influenciam o funcionamento da iluminação. O cálculo mostrou que, com os valores adotados, a probabilidade de o dínamo apresentar tensão em uma rua coberta de neve é de 44%.
