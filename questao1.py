@@ -1,4 +1,3 @@
-
 # Trabalho de Inteligência Artificial
 # Raciocínio Probabilístico - Rede Bayesiana
 
@@ -8,36 +7,37 @@ P_Flw = {
     False: 0.80
 }
 
-# Probabilidade do dínamo deslizar
-P_R = {
-    True: 0.90,   # Flw = True
-    False: 0.60   # Flw = False
+# Probabilidade de o dínamo deslizar
+# considerando a rua coberta de neve
+P_R_snow = {
+    True: 0.80,   # Volante desgastado
+    False: 0.55   # Volante não desgastado
 }
 
-# Probabilidade de mostrar tensão
+# Probabilidade de apresentar tensão
 P_V = {
-    True: 0.10,   # R = True
-    False: 0.95   # R = False
+    True: 0.10,   # Dínamo deslizando
+    False: 0.95   # Dínamo não deslizando
 }
 
-# Cálculo de P(R=True | Str=snow_covered)
-P_R_snow = (
-    P_R[True] * P_Flw[True]
-    + P_R[False] * P_Flw[False]
+# Cálculo da probabilidade de deslizamento na neve
+P_R = (
+    P_R_snow[True] * P_Flw[True]
+    + P_R_snow[False] * P_Flw[False]
 )
 
 # Probabilidade complementar
-P_not_R_snow = 1 - P_R_snow
+P_not_R = 1 - P_R
 
 # Regra da probabilidade total
 P_V_snow = (
-    P_V[True] * P_R_snow
-    + P_V[False] * P_not_R_snow
+    P_V[True] * P_R
+    + P_V[False] * P_not_R
 )
 
 print("Rede Bayesiana - Diagnóstico do Farol")
 print("------------------------------------")
-print(f"P(R=True | snow) = {P_R_snow:.3f}")
-print(f"P(R=False | snow) = {P_not_R_snow:.3f}")
+print(f"P(R=True | snow) = {P_R:.3f}")
+print(f"P(R=False | snow) = {P_not_R:.3f}")
 print(f"P(V=True | snow) = {P_V_snow:.3f}")
 print(f"Resultado percentual = {P_V_snow * 100:.1f}%")
