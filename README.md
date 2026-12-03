@@ -19,6 +19,6 @@ Este repositório contém a resolução do trabalho de Raciocínio Probabilísti
 - Cálculo de probabilidades utilizando a regra da probabilidade total.
 
 ### Arquivos
-
-Os arquivos e demonstrações referentes à atividade serão organizados neste repositório.
+- `questao1.md`: resolução escrita da questão, incluindo a estrutura da rede, tabelas de probabilidades e cálculos.
+- `questao1.py`: arquivo Python relacionado à atividade.
 
